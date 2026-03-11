@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reports Page</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f6f9;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 60px;
+background:white;
+box-shadow:0 1px 6px rgba(0,0,0,0.05);
+}
+
+.nav-left{
+font-weight:bold;
+font-size:20px;
+}
+
+.nav-right a{
+margin-left:25px;
+text-decoration:none;
+color:#444;
+font-size:14px;
+}
+
+.nav-right a:hover{
+color:#1f7cc2;
+}
+
+/* Container */
+
+.container{
+width:90%;
+max-width:1000px;
+margin:auto;
+margin-top:40px;
+}
+
+/* Cards */
+
+.card{
+background:white;
+padding:25px;
+border-radius:8px;
+box-shadow:0 2px 6px rgba(0,0,0,0.08);
+margin-top:20px;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+/* Inputs */
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:6px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+/* Financial overview */
+
+.amount{
+font-size:30px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.growth{
+color:green;
+font-size:14px;
+}
+
+/* Chart line */
+
+.chart{
+display:flex;
+align-items:flex-end;
+gap:20px;
+height:120px;
+margin-top:20px;
+}
+
+.line{
+width:30px;
+background:#dfe7ef;
+border-radius:5px;
+}
+
+/* Category bars */
+
+.bar-container{
+display:flex;
+gap:20px;
+margin-top:20px;
+}
+
+.bar{
+width:60px;
+background:#dfe7ef;
+border-radius:5px;
+text-align:center;
+}
+
+.bar div{
+background:#1f7cc2;
+width:100%;
+border-radius:5px 5px 0 0;
+}
+
+/* Income vs expense */
+
+.progress{
+margin-top:20px;
+}
+
+.progress label{
+display:block;
+margin-bottom:5px;
+}
+
+.progress-bar{
+height:20px;
+background:#e0e0e0;
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress-fill{
+height:100%;
+background:#1f7cc2;
+}
+
+/* Buttons */
+
+.btn{
+margin-top:10px;
+padding:10px 16px;
+border:none;
+background:#eaeaea;
+border-radius:6px;
+cursor:pointer;
+margin-right:10px;
+}
+
+.btn:hover{
+background:#d5d5d5;
+}
+
+/* Footer */
+
+.footer{
+margin-top:50px;
+background:white;
+text-align:center;
+padding:25px;
+font-size:14px;
+color:#555;
+box-shadow:0 -1px 6px rgba(0,0,0,0.05);
+}
+
+.footer a{
+margin:0 12px;
+text-decoration:none;
+color:#555;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.navbar{
+flex-direction:column;
+align-items:flex-start;
+padding:20px;
+}
+
+.nav-right{
+margin-top:10px;
+}
+
+.bar-container{
+flex-wrap:wrap;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="navbar">
+
+<div class="nav-left">BudgetWise</div>
+
+<div class="nav-right">
+<a href="dashboard.html">Dashboard</a>
+<a href="report.html">Reports</a>
+<a href="budget.html">Budget</a>
+<a href="goals.html">Goals</a>
+<a href="settings.html">Settings</a>
+</div>
+
+</div>
+
+</header>
+
+
+<div class="container">
+
+<h1>Reports & Analytics</h1>
+
+<h3>Monthly / Yearly Reports</h3>
+
+<label>Select Period</label>
+<select id="period">
+<option>Monthly</option>
+<option>Yearly</option>
+</select>
+
+<label>Select Year</label>
+<select id="year">
+<option>2024</option>
+<option>2023</option>
+<option>2022</option>
+</select>
+
+
+<!-- Financial Overview -->
+
+<div class="card">
+
+<h4>Financial Overview</h4>
+
+<div class="amount">$5,000</div>
+
+<div class="growth">Jan - Dec 2024 +12%</div>
+
+<div class="chart">
+
+<div class="line" style="height:60px"></div>
+<div class="line" style="height:90px"></div>
+<div class="line" style="height:50px"></div>
+<div class="line" style="height:70px"></div>
+<div class="line" style="height:40px"></div>
+<div class="line" style="height:110px"></div>
+<div class="line" style="height:80px"></div>
+
+</div>
+
+</div>
+
+
+<!-- Category Spending -->
+
+<h3>Category-wise Spending</h3>
+
+<div class="card">
+
+<h4>Spending by Category</h4>
+
+<div class="amount">$2,500</div>
+
+<div style="color:red;font-size:14px;">Jan - Dec 2024 -5%</div>
+
+<div class="bar-container">
+
+<div class="bar">
+<div style="height:80px"></div>
+<p>Food</p>
+</div>
+
+<div class="bar">
+<div style="height:70px"></div>
+<p>Travel</p>
+</div>
+
+<div class="bar">
+<div style="height:90px"></div>
+<p>Rent</p>
+</div>
+
+<div class="bar">
+<div style="height:60px"></div>
+<p>Entertainment</p>
+</div>
+
+<div class="bar">
+<div style="height:50px"></div>
+<p>Utilities</p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Income vs Expense -->
+
+<h3>Income vs Expense Chart</h3>
+
+<div class="card">
+
+<h4>Income vs Expense</h4>
+
+<div class="amount">$7,500</div>
+
+<div class="growth">Jan - Dec 2024 +8%</div>
+
+<div class="progress">
+
+<label>Income</label>
+<div class="progress-bar">
+<div class="progress-fill" style="width:90%"></div>
+</div>
+
+</div>
+
+<div class="progress">
+
+<label>Expense</label>
+<div class="progress-bar">
+<div class="progress-fill" style="width:75%"></div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Export -->
+
+<h3>Export Reports</h3>
+
+<button class="btn" onclick="exportReport('PDF')">PDF</button>
+<button class="btn" onclick="exportReport('Excel')">Excel</button>
+<button class="btn" onclick="exportReport('CSV')">CSV</button>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<a href="#">About Us</a>
+<a href="#">Contact Info</a>
+<a href="#">Mission and Values</a>
+<a href="#">FAQ/Help</a>
+<a href="#">Privacy Policy</a>
+
+<br><br>
+
+<a href="#">Terms and Conditions</a>
+
+<br><br>
+
+© 2024 BudgetWise. All rights reserved.
+
+</div>
+
+
+<script>
+
+function exportReport(type){
+
+alert("Report exported as " + type);
+
+}
+
+</script>
+
+</body>
+</html>

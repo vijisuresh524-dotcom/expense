@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Budget Page</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f6f9;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 60px;
+background:white;
+box-shadow:0 1px 6px rgba(0,0,0,0.05);
+font-weight:500;
+}
+
+.nav-left{
+font-weight:700;
+font-size:20px;
+}
+
+.nav-right a{
+margin-left:25px;
+text-decoration:none;
+color:#444;
+font-size:14px;
+}
+
+.nav-right a:hover{
+color:#1f7cc2;
+}
+
+/* Container */
+
+.container{
+width:90%;
+max-width:800px;
+margin:auto;
+margin-top:30px;
+}
+
+/* Form */
+
+form{
+background:white;
+padding:25px;
+border-radius:8px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+label{
+display:block;
+margin-top:12px;
+}
+
+input,select{
+width:100%;
+padding:9px;
+margin-top:6px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+margin-top:18px;
+padding:11px;
+background:#1f7cc2;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1668a3;
+}
+
+/* Table */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:25px;
+background:white;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#f0f0f0;
+}
+
+/* Footer */
+
+.footer{
+margin-top:40px;
+background:white;
+text-align:center;
+padding:25px;
+font-size:14px;
+color:#555;
+box-shadow:0 -1px 6px rgba(0,0,0,0.05);
+}
+
+.footer a{
+margin:0 15px;
+text-decoration:none;
+color:#555;
+}
+
+.footer a:hover{
+color:#1f7cc2;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.navbar{
+flex-direction:column;
+align-items:flex-start;
+padding:20px;
+}
+
+.nav-right{
+margin-top:10px;
+}
+
+.nav-right a{
+display:inline-block;
+margin:8px 12px 0 0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="nav-left">BudgetWise</div>
+
+<div class="nav-right">
+<a href="dashboard.html">Dashboard</a>
+<a href="report.html">Reports</a>
+<a href="budget.html">Budget</a>
+<a href="goals.html">Goals</a>
+<a href="settings.html">Settings</a>
+</div>
+
+</div>
+
+</header>
+
+
+<div class="container">
+
+<h2>Set Monthly Budget</h2>
+
+<form>
+
+<label>Category</label>
+<select id="category">
+<option>Food</option>
+<option>Travel</option>
+<option>Shopping</option>
+<option>Rent</option>
+<option>Entertainment</option>
+</select>
+
+<label>Budget Amount</label>
+<input type="number" id="budgetAmount" placeholder="Enter budget">
+
+<label>Month</label>
+<input type="month" id="month">
+
+<button type="button" onclick="addBudget()">Add Budget</button>
+
+</form>
+
+
+<table>
+
+<tr>
+<th>Month</th>
+<th>Category</th>
+<th>Budget Amount</th>
+</tr>
+
+<tbody id="budgetTable"></tbody>
+
+</table>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<a href="#">About Us</a>
+<a href="#">Contact Info</a>
+<a href="#">Mission and Values</a>
+<a href="#">FAQ/Help</a>
+<a href="#">Privacy Policy</a>
+
+<br><br>
+
+© 2024 BudgetWise. All rights reserved.
+
+</div>
+
+
+<script>
+
+function addBudget(){
+
+let category=document.getElementById("category").value;
+let amount=document.getElementById("budgetAmount").value;
+let month=document.getElementById("month").value;
+
+let table=document.getElementById("budgetTable");
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=month;
+row.insertCell(1).innerHTML=category;
+row.insertCell(2).innerHTML=amount;
+
+}
+
+</script>
+
+</body>
+</html>

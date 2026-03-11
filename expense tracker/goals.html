@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Savings Goals</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f6f9;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 60px;
+background:white;
+box-shadow:0 1px 6px rgba(0,0,0,0.05);
+}
+
+.nav-left{
+font-weight:bold;
+font-size:20px;
+}
+
+.nav-right a{
+margin-left:25px;
+text-decoration:none;
+color:#444;
+font-size:14px;
+}
+
+.nav-right a:hover{
+color:#1f7cc2;
+}
+
+/* CONTAINER */
+
+.container{
+width:90%;
+max-width:1000px;
+margin:auto;
+margin-top:40px;
+}
+
+.goal-card{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:white;
+padding:25px;
+border-radius:8px;
+margin-top:20px;
+box-shadow:0 2px 6px rgba(0,0,0,0.08);
+}
+
+.goal-text h3{
+margin:5px 0;
+}
+
+.goal-text p{
+color:#666;
+font-size:14px;
+}
+
+.goal-img img{
+width:260px;
+height:160px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* Button */
+
+.btn{
+margin-top:10px;
+padding:8px 15px;
+border:none;
+background:#eaeaea;
+border-radius:6px;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#dcdcdc;
+}
+
+/* Progress */
+
+.progress-section{
+margin-top:10px;
+}
+
+.progress-label{
+display:flex;
+justify-content:space-between;
+font-size:14px;
+margin-top:10px;
+}
+
+.progress-bar{
+width:100%;
+height:8px;
+background:#ddd;
+border-radius:6px;
+margin-top:5px;
+overflow:hidden;
+}
+
+.progress-fill{
+height:100%;
+background:black;
+}
+
+/* Footer */
+
+.footer{
+margin-top:60px;
+background:white;
+text-align:center;
+padding:25px;
+font-size:14px;
+color:#555;
+box-shadow:0 -1px 6px rgba(0,0,0,0.05);
+}
+
+.footer a{
+margin:0 12px;
+text-decoration:none;
+color:#555;
+}
+
+.footer a:hover{
+color:#1f7cc2;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.navbar{
+flex-direction:column;
+align-items:flex-start;
+padding:20px;
+}
+
+.nav-right{
+margin-top:10px;
+}
+
+.goal-card{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.goal-img img{
+width:100%;
+margin-top:15px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="navbar">
+
+<div class="nav-left">BudgetWise</div>
+
+<div class="nav-right">
+<a href="dashboard.html">Dashboard</a>
+<a href="report.html">Reports</a>
+<a href="budget.html">Budget</a>
+<a href="goals.html">Goals</a>
+<a href="settings.html">Settings</a>
+</div>
+
+</div>
+
+</header>
+
+
+<div class="container">
+
+<h1>Savings Goals</h1>
+
+<!-- Goal 1 -->
+
+<div class="goal-card">
+
+<div class="goal-text">
+
+<p>Goal 1</p>
+
+<h3>Down Payment</h3>
+
+<p>Target: $20,000</p>
+
+<button class="btn" onclick="viewGoal('Down Payment')">View Goal</button>
+
+</div>
+
+<div class="goal-img">
+
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+
+</div>
+
+</div>
+
+<div class="progress-section">
+
+<div class="progress-label">
+<span>Progress</span>
+<span>60%</span>
+</div>
+
+<div class="progress-bar">
+<div class="progress-fill" style="width:60%"></div>
+</div>
+
+<p style="font-size:13px;color:#666;">Estimated Completion: Dec 2024</p>
+
+</div>
+
+
+<!-- Goal 2 -->
+
+<div class="goal-card">
+
+<div class="goal-text">
+
+<p>Goal 2</p>
+
+<h3>Vacation</h3>
+
+<p>Target: $5,000</p>
+
+<button class="btn" onclick="viewGoal('Vacation')">View Goal</button>
+
+</div>
+
+<div class="goal-img">
+
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+
+</div>
+
+</div>
+
+<div class="progress-section">
+
+<div class="progress-label">
+<span>Progress</span>
+<span>30%</span>
+</div>
+
+<div class="progress-bar">
+<div class="progress-fill" style="width:30%"></div>
+</div>
+
+<p style="font-size:13px;color:#666;">Estimated Completion: Jul 2025</p>
+
+</div>
+
+
+<!-- Goal 3 -->
+
+<div class="goal-card">
+
+<div class="goal-text">
+
+<p>Goal 3</p>
+
+<h3>Emergency Fund</h3>
+
+<p>Target: $10,000</p>
+
+<button class="btn" onclick="viewGoal('Emergency Fund')">View Goal</button>
+
+</div>
+
+<div class="goal-img">
+
+<img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e">
+
+</div>
+
+</div>
+
+<div class="progress-section">
+
+<div class="progress-label">
+<span>Progress</span>
+<span>80%</span>
+</div>
+
+<div class="progress-bar">
+<div class="progress-fill" style="width:80%"></div>
+</div>
+
+<p style="font-size:13px;color:#666;">Estimated Completion: Feb 2024</p>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<a href="#">About Us</a>
+<a href="#">Contact Info</a>
+<a href="#">Mission and Values</a>
+<a href="#">FAQ/Help</a>
+<a href="#">Privacy Policy</a>
+
+<br><br>
+
+<a href="#">Terms and Conditions</a>
+<a href="#">Contact Support</a>
+
+<br><br>
+
+© 2024 BudgetWise. All rights reserved.
+
+</div>
+
+
+<script>
+
+function viewGoal(goal){
+
+alert("Viewing details for: " + goal);
+
+}
+
+</script>
+
+</body>
+</html>
